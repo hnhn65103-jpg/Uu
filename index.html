@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Masoom Insaan ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  text-align: center;
+}
+
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+}
+
+#mainContent {
+  display: none;
+  padding: 20px;
+}
+
+.animated-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 70px;
+  background: linear-gradient(270deg, #ff4d6d, #ff9aa2, #ffd6e0);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: move 6s infinite;
+}
+
+@keyframes move {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
+
+.cake {
+  margin: 40px auto;
+  width: 200px;
+  height: 200px;
+  background: pink;
+  border-radius: 10px;
+  position: relative;
+}
+
+.candle {
+  width: 10px;
+  height: 40px;
+  background: white;
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.flame {
+  width: 15px;
+  height: 15px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.message {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+button {
+  padding: 10px 20px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div id="introText">Loading...</div>
+</div>
+
+<div id="mainContent">
+
+  <h1 class="animated-name">Happy Birthday Masoom Insaan ❤️</h1>
+
+  <div class="cake">
+    <div class="candle" onclick="blowCandle()">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <button onclick="playMusic()">Play Music 🎵</button>
+
+  <div class="message" id="typedMessage"></div>
+
+</div>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b9e9f.mp3">
+</audio>
+
+<script>
+
+/* ⚡ PREVIEW MODE (5 sec unlock) */
+let target = new Date().getTime() + 5000;
+
+function update() {
+  let now = new Date().getTime();
+  let diff = target - now;
+
+  if (diff > 0) {
+    let s = Math.floor(diff / 1000);
+    document.getElementById("introText").innerHTML =
+      `⏳ Preview unlock in ${s}s`;
+  } else {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    startTyping();
+    clearInterval(timer);
+  }
+}
+
+let timer = setInterval(update, 1000);
+
+/* MESSAGE */
+const message = `Aaj ka din bohot special hai kyuki tumhara birthday hai
+or tumhe bohot lambi or healthy or sukoon wali zindagi mile  
+tum hamesha khush raho kabhi udas na ho or hamesha smile kerti  
+raho tumhari khushi mere liye genuinely matter kerti hai  
+aur main hamesha chahta hoon tum smile kerti raho or haa vo  
+tumhari likhi huvi story abhi bhi hai mere pass 🤣 Just kidding  
+mene sach me tumhari koi bhi baat aaj tak kisi se bhi share nahi ki  
+or karunga bhi nahi to story bohot dur ki baat hai 🙂  
+or haa mene shayad kabhi bhi tumhe hurt kiya ho ya kabhi tumhe  
+meri wajah se kabhi bura laga ho ya udas huvi ho  
+to I'm so sorry me kabhi nahi chahta ke tum meri wajah se  
+udas ho ya naraz ho me hamesha chahta hu ke tum khus  
+raho muje sach me tumhari smile achi lagti hai 🙂  
+to ab kabhi mile na mile tumhare sath time spend kiya muje  
+hamesha yaad aayega to apna khayal rakhna or muje dua me yaad  
+kerna to finally Happy wala happy birthday Masoom Insaan ❤️  
+Apna khayal rakhna Take care ❤️`;
+
+let i = 0;
+function startTyping() {
+  function type() {
+    if (i < message.length) {
+      document.getElementById("typedMessage").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type, 25);
+    }
+  }
+  type();
+}
+
+/* MUSIC */
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+/* CANDLE */
+function blowCandle() {
+  document.getElementById("flame").style.display = "none";
+  alert("Make a wish ❤️");
+}
+
+</script>
+
+</body>
+</html>
